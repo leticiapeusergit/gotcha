@@ -26,18 +26,18 @@
 .scroll {
   margin-top: 18px;
   display: inline-flex;
-  transition: transform var(--duration) var(--ease-soft);
-  animation: scrollPulse 2.4s var(--ease-soft) infinite;
+  transition: color var(--duration) var(--ease-soft);
+  animation: scrollFloat 2.8s linear infinite;
+  will-change: transform;
 }
 
 .scroll:hover {
-  transform: translateY(6px);
-  animation: none;
+  animation-play-state: paused;
 }
 
 .scrollRing {
-  width: 32px;
-  height: 27px;
+  width: 28px;
+  height: 24px;
   display: inline-flex;
   color: var(--color-ink-muted);
   transition: color var(--duration) var(--ease-soft);
@@ -47,13 +47,40 @@
   color: var(--color-ink);
 }
 
-@keyframes scrollPulse {
-  0%,
-  100% {
+.scrollRing svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Continuous sine-like float — linear timing so it never dwells at peaks */
+@keyframes scrollFloat {
+  0% {
     transform: translateY(0);
   }
+  12.5% {
+    transform: translateY(2.2px);
+  }
+  25% {
+    transform: translateY(4px);
+  }
+  37.5% {
+    transform: translateY(2.2px);
+  }
   50% {
-    transform: translateY(5px);
+    transform: translateY(0);
+  }
+  62.5% {
+    transform: translateY(-2.2px);
+  }
+  75% {
+    transform: translateY(-4px);
+  }
+  87.5% {
+    transform: translateY(-2.2px);
+  }
+  100% {
+    transform: translateY(0);
   }
 }
 
