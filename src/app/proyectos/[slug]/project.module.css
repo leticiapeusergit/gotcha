@@ -1,0 +1,40 @@
+.hero {
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.heroMedia {
+  aspect-ratio: 1404 / 515;
+}
+
+.copy {
+  max-width: 1083px;
+  margin: 0 auto;
+  padding: 56px 55px 48px;
+}
+
+.copy h1 {
+  margin: 0 0 24px;
+  font-weight: 700;
+  font-size: var(--text-sm);
+  line-height: 22px;
+  letter-spacing: var(--tracking-body);
+  color: var(--color-black);
+}
+
+.copy p {
+  margin: 0;
+  font-weight: 300;
+  font-size: var(--text-sm);
+  line-height: 22px;
+  letter-spacing: var(--tracking-body);
+  color: var(--color-black);
+  white-space: pre-wrap;
+}
+
+@media (max-width: 800px) {
+  .copy {
+    padding: 36px 20px 32px;
+  }
+}

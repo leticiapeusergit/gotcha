@@ -1,0 +1,97 @@
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 35px 24px 48px;
+  text-align: center;
+}
+
+.heroLogo {
+  width: min(353px, 72vw);
+  height: auto;
+  margin-bottom: 10px;
+}
+
+.tagline {
+  margin: 0;
+  max-width: 900px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--text-4xl);
+  line-height: normal;
+  letter-spacing: var(--tracking-tight);
+  color: var(--color-ink-muted);
+}
+
+.scroll {
+  margin-top: 18px;
+  display: inline-flex;
+  transition: transform var(--duration) var(--ease-soft);
+  animation: scrollPulse 2.4s var(--ease-soft) infinite;
+}
+
+.scroll:hover {
+  transform: translateY(6px);
+  animation: none;
+}
+
+.scrollRing {
+  width: 32px;
+  height: 27px;
+  border: 1.5px solid var(--color-ink-muted);
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color var(--duration) var(--ease-soft);
+}
+
+.scroll:hover .scrollRing {
+  border-color: var(--color-ink);
+}
+
+.scrollArrow {
+  width: 6px;
+  height: 6px;
+  border-right: 1.5px solid var(--color-ink-muted);
+  border-bottom: 1.5px solid var(--color-ink-muted);
+  transform: rotate(45deg) translate(-1px, -1px);
+  transition: border-color var(--duration) var(--ease-soft);
+}
+
+.scroll:hover .scrollArrow {
+  border-color: var(--color-ink);
+}
+
+@keyframes scrollPulse {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(5px);
+  }
+}
+
+.grid {
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: 0 var(--gutter) 8px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--grid-gap);
+}
+
+@media (max-width: 800px) {
+  .hero {
+    padding-top: 16px;
+  }
+
+  .tagline {
+    font-size: 28px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

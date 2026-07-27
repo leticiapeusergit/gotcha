@@ -1,0 +1,91 @@
+.card {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: #111;
+  aspect-ratio: 700 / 515;
+  color: var(--color-white);
+}
+
+.media {
+  position: absolute;
+  inset: 0;
+}
+
+.media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    180deg,
+    transparent 48%,
+    rgba(0, 0, 0, 0.38) 100%
+  );
+  opacity: 0.75;
+  transition: opacity var(--duration) var(--ease-soft);
+  pointer-events: none;
+}
+
+.grow {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+}
+
+.card:hover .media::after {
+  opacity: 1;
+}
+
+.caption {
+  position: absolute;
+  left: 23px;
+  right: 23px;
+  bottom: 28px;
+  z-index: 2;
+  transform: translateY(6px);
+  opacity: 0.92;
+  transition:
+    transform var(--duration) var(--ease-soft),
+    opacity var(--duration) var(--ease-soft);
+}
+
+.card:hover .caption {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.caption p {
+  margin: 0;
+  font-size: var(--text-lg);
+  line-height: 25px;
+  letter-spacing: -0.6px;
+  font-weight: 400;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.35);
+}
+
+.sep {
+  white-space: pre;
+}
+
+@media (max-width: 700px) {
+  .caption {
+    left: 16px;
+    right: 16px;
+    bottom: 18px;
+    transform: none;
+    opacity: 1;
+  }
+
+  .caption p {
+    font-size: 16px;
+    line-height: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .caption,
+  .media::after {
+    transition: none;
+  }
+}

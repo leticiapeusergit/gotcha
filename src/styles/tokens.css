@@ -1,0 +1,53 @@
+:root {
+  /* Colors — from Figma */
+  --color-bg: #f4f2f0;
+  --color-bg-elevated: #ffffff;
+  --color-ink: #1f242e;
+  --color-ink-muted: #414752;
+  --color-ink-soft: #686663;
+  --color-footer: #1e232e;
+  --color-footer-link: #919398;
+  --color-footer-link-active: rgba(221, 221, 221, 0.6);
+  --color-footer-studio: #686663;
+  --color-line: #1f242e;
+  --color-white: #ffffff;
+  --color-black: #000000;
+
+  /* Typography — local fonts from /fonts */
+  --font-display: var(--font-clash), "Clash Display", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-body: var(--font-almarai), Almarai, "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+  /* Type scale */
+  --text-xs: 14px;
+  --text-sm: 16px;
+  --text-md: 18px;
+  --text-lg: 20px;
+  --text-xl: 24px;
+  --text-2xl: 30px;
+  --text-3xl: 40px;
+  --text-4xl: 44px;
+
+  /* Tracking */
+  --tracking-tight: -0.88px;
+  --tracking-snug: -0.72px;
+  --tracking-body: -0.16px;
+  --tracking-nav: -0.18px;
+  --tracking-display: -2px;
+
+  /* Layout */
+  --page-max: 1440px;
+  --gutter: 18px;
+  --grid-gap: 4px;
+  --half: 700px;
+  --full: 1404px;
+  --header-h: 92px;
+  --footer-h: 289px;
+  --copyright-h: 57px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-soft: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 180ms;
+  --duration: 420ms;
+  --duration-slow: 700ms;
+}

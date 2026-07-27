@@ -1,0 +1,165 @@
+{
+  "projects": [
+    {
+      "id": "americo",
+      "slug": "americo",
+      "title": "Américo",
+      "subtitle": "Ilustración. Pack. Digital.",
+      "coverImage": "/assets/project-americo.jpg",
+      "heroImage": "/assets/project-americo.jpg",
+      "descriptionTitle": "Ilustración que se come con los ojos.",
+      "descriptionBody": "Américo es una marca de galletas donde el sabor y el carácter visual van de la mano. Desarrollamos un universo ilustrado completo —packaging, digital y piezas de campaña— pensado para destacar en góndola y conectar con una audiencia joven sin perder calidez ni personalidad.",
+      "gallery": [
+        {
+          "id": "americo-1",
+          "type": "pair",
+          "left": { "src": "/assets/project-americo.jpg", "alt": "Américo pack", "caption": "Américo" },
+          "right": { "src": "/assets/detail-half-2.jpg", "alt": "Detalle Américo", "caption": "Pack" }
+        },
+        {
+          "id": "americo-2",
+          "type": "full",
+          "image": { "src": "/assets/detail-full.jpg", "alt": "Américo full" }
+        }
+      ],
+      "order": 1,
+      "published": true
+    },
+    {
+      "id": "commengine",
+      "slug": "commengine",
+      "title": "Commengine.io",
+      "subtitle": "Web. Merchan",
+      "coverImage": "/assets/project-commengine.jpg",
+      "heroImage": "/assets/project-commengine.jpg",
+      "descriptionTitle": "Marca con actitud tech.",
+      "descriptionBody": "Para Commengine diseñamos identidad digital y merchandising con un lenguaje visual fuerte, contemporáneo y adaptable. El resultado es un sistema que funciona tanto en web como en piezas físicas, con la misma claridad y carácter.",
+      "gallery": [
+        {
+          "id": "commengine-1",
+          "type": "pair",
+          "left": { "src": "/assets/project-commengine.jpg", "alt": "Commengine merch", "caption": "Commengine" },
+          "right": { "src": "/assets/detail-half-1.jpg", "alt": "Commengine detalle", "caption": "Merch" }
+        },
+        {
+          "id": "commengine-2",
+          "type": "full",
+          "image": { "src": "/assets/detail-full.jpg", "alt": "Commengine full" }
+        }
+      ],
+      "order": 2,
+      "published": true
+    },
+    {
+      "id": "maggi",
+      "slug": "maggi",
+      "title": "Maggi",
+      "subtitle": "Campaña Integral",
+      "coverImage": "/assets/project-maggi.jpg",
+      "heroImage": "/assets/detail-hero.jpg",
+      "descriptionTitle": "Ingeniería pensada en grande.",
+      "descriptionBody": "Maggi desarrolla proyectos donde la escala, la precisión y la capacidad de ejecución lo son todo. Infraestructura, obras eléctricas y electromecánicas, industrias, hospitales y grandes desarrollos forman parte de un universo donde cada detalle debe transmitir confianza. El desafío fue construir una identidad integral capaz de representar esa dimensión técnica sin perder cercanía ni humanidad. A partir de una estrategia conceptual sólida, desarrollamos un sistema de comunicación pensado para proyectar orden, carácter y visión de futuro en cada interacción de la marca. “Ideas con valor” y “Pensar en grande” funcionaron como punto de partida para dar forma a una identidad contemporánea, robusta y adaptable, integrando comunicación, experiencia visual y desarrollo digital bajo una misma dirección creativa. Un proyecto donde ingeniería, estrategia y diseño trabajaron con la misma lógica: construir algo preparado para durar.",
+      "gallery": [
+        {
+          "id": "maggi-1",
+          "type": "pair",
+          "left": { "src": "/assets/detail-half-1.jpg", "alt": "Maggi señalética", "caption": "Tarjeta Cordobesa" },
+          "right": { "src": "/assets/detail-half-2.jpg", "alt": "Maggi valor", "caption": "Maggi" }
+        },
+        {
+          "id": "maggi-2",
+          "type": "full",
+          "image": { "src": "/assets/detail-full.jpg", "alt": "Maggi vaso" }
+        },
+        {
+          "id": "maggi-3",
+          "type": "pair",
+          "left": { "src": "/assets/project-maggi.jpg", "alt": "Maggi star", "caption": "Commengine" },
+          "right": { "src": "/assets/project-commengine.jpg", "alt": "Commen", "caption": "Commen" }
+        },
+        {
+          "id": "maggi-4",
+          "type": "full",
+          "image": { "src": "/assets/detail-full.jpg", "alt": "Maggi campaña" }
+        }
+      ],
+      "order": 3,
+      "published": true
+    },
+    {
+      "id": "tarjeta-cordobesa",
+      "slug": "tarjeta-cordobesa",
+      "title": "Tarjeta Cordobesa",
+      "subtitle": "Campaña Integral",
+      "coverImage": "/assets/project-tarjeta.jpg",
+      "heroImage": "/assets/project-tarjeta.jpg",
+      "descriptionTitle": "Ahorro con identidad local.",
+      "descriptionBody": "Diseñamos una campaña integral para Tarjeta Cordobesa centrada en el beneficio real y en una estética cercana, urbana y reconocible. El sistema visual une piezas digitales, OOH y materiales de punto de venta bajo una misma dirección.",
+      "gallery": [
+        {
+          "id": "tc-1",
+          "type": "pair",
+          "left": { "src": "/assets/project-tarjeta.jpg", "alt": "Tarjeta Cordobesa", "caption": "Tarjeta Cordobesa" },
+          "right": { "src": "/assets/detail-half-2.jpg", "alt": "Campaña", "caption": "Campaña" }
+        },
+        {
+          "id": "tc-2",
+          "type": "full",
+          "image": { "src": "/assets/detail-full.jpg", "alt": "Tarjeta full" }
+        }
+      ],
+      "order": 4,
+      "published": true
+    },
+    {
+      "id": "intesar",
+      "slug": "intesar",
+      "title": "Intesar",
+      "subtitle": "Campaña Integral",
+      "coverImage": "/assets/project-intesar.jpg",
+      "heroImage": "/assets/project-intesar.jpg",
+      "descriptionTitle": "Energía con escala.",
+      "descriptionBody": "Para Intesar construimos una campaña que comunica infraestructura, potencia y proyección. Un sistema visual limpio y sólido, pensado para transmitir confianza en un sector técnico y competitivo.",
+      "gallery": [
+        {
+          "id": "intesar-1",
+          "type": "pair",
+          "left": { "src": "/assets/project-intesar.jpg", "alt": "Intesar", "caption": "Intesar" },
+          "right": { "src": "/assets/detail-half-1.jpg", "alt": "Detalle", "caption": "Campaña" }
+        },
+        {
+          "id": "intesar-2",
+          "type": "full",
+          "image": { "src": "/assets/detail-full.jpg", "alt": "Intesar full" }
+        }
+      ],
+      "order": 5,
+      "published": true
+    },
+    {
+      "id": "hamilton",
+      "slug": "hamilton",
+      "title": "Hamilton",
+      "subtitle": "Motion",
+      "coverImage": "/assets/project-hamilton.jpg",
+      "heroImage": "/assets/project-hamilton.jpg",
+      "descriptionTitle": "Motion con carácter.",
+      "descriptionBody": "Desarrollamos piezas de motion para Hamilton con una dirección de arte oscura, precisa y premium. Cada frame refuerza la identidad de marca y eleva el producto sin ruido visual.",
+      "gallery": [
+        {
+          "id": "hamilton-1",
+          "type": "pair",
+          "left": { "src": "/assets/project-hamilton.jpg", "alt": "Hamilton", "caption": "Hamilton" },
+          "right": { "src": "/assets/detail-half-2.jpg", "alt": "Motion still", "caption": "Motion" }
+        },
+        {
+          "id": "hamilton-2",
+          "type": "full",
+          "image": { "src": "/assets/detail-full.jpg", "alt": "Hamilton full" }
+        }
+      ],
+      "order": 6,
+      "published": true
+    }
+  ]
+}

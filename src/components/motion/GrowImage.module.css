@@ -1,0 +1,45 @@
+.wrap {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+  background: #111;
+}
+
+.img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.caption {
+  position: absolute;
+  left: 39px;
+  bottom: 28px;
+  z-index: 1;
+  margin: 0;
+  color: var(--color-white);
+  font-weight: 300;
+  font-size: var(--text-xl);
+  line-height: 25px;
+  letter-spacing: var(--tracking-snug);
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+}
+
+@media (max-width: 800px) {
+  .caption {
+    left: 16px;
+    bottom: 16px;
+    font-size: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .img {
+    will-change: auto;
+  }
+}

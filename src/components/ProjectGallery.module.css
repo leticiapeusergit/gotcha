@@ -1,0 +1,30 @@
+.gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+}
+
+.half,
+.full {
+  margin: 0;
+  aspect-ratio: 700 / 514;
+}
+
+.full {
+  aspect-ratio: 1404 / 515;
+}
+
+@media (max-width: 800px) {
+  .pair {
+    grid-template-columns: 1fr;
+  }
+}
