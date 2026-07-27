@@ -47,30 +47,32 @@ export function Footer({ leftAction, rightAction }: FooterProps) {
       )}
 
       <div className={styles.main}>
-        <div className={styles.brand}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/assets/logo-footer-full.svg"
-            alt="GOTCHA"
-            className={styles.brandLogo}
-            width={335}
-            height={47}
-          />
-          <span className={styles.studio}>Studio</span>
-        </div>
+        <div className={styles.mainInner}>
+          <div className={styles.brand}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/assets/logo-footer-full.svg"
+              alt="GOTCHA"
+              className={styles.brandLogo}
+              width={335}
+              height={47}
+            />
+            <span className={styles.studio}>Studio</span>
+          </div>
 
-        <nav className={styles.social} aria-label="Redes">
-          {social.map((item, index) => (
-            <LiftButton
-              key={item.label}
-              href={item.href}
-              external={!item.href.startsWith("/")}
-              className={index === 0 ? styles.socialActive : styles.socialLink}
-            >
-              {item.label}
-            </LiftButton>
-          ))}
-        </nav>
+          <nav className={styles.social} aria-label="Redes">
+            {social.map((item, index) => (
+              <LiftButton
+                key={item.label}
+                href={item.href}
+                external={!item.href.startsWith("/")}
+                className={index === 0 ? styles.socialActive : styles.socialLink}
+              >
+                {item.label}
+              </LiftButton>
+            ))}
+          </nav>
+        </div>
       </div>
 
       <div className={styles.copyright}>

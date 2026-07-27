@@ -39,7 +39,7 @@ export default async function ProjectPage({ params }: PageProps) {
             <GrowImage
               src={project.heroImage}
               alt={project.title}
-              className={styles.heroMedia}
+              fit="natural"
               growTo={1.22}
             />
           </section>
