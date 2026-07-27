@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useEffect, useMemo, useState } from "react";
+import Link from "next/link";
 import type { GalleryBlock, Project } from "@/lib/types";
 import styles from "./admin.module.css";
 
@@ -30,10 +31,8 @@ export default function AdminPage() {
 
   useEffect(() => {
     const saved = window.localStorage.getItem(SECRET_KEY);
-    if (saved) {
-      setSecret(saved);
-      void loadProjects(saved);
-    }
+    if (!saved) return;
+    void loadProjects(saved);
   }, []);
 
   async function loadProjects(token: string) {
@@ -46,6 +45,7 @@ export default function AdminPage() {
       return;
     }
     const json = (await res.json()) as { projects: Project[] };
+    setSecret(token);
     setProjects(json.projects);
     setAuthed(true);
     window.localStorage.setItem(SECRET_KEY, token);
@@ -218,9 +218,9 @@ export default function AdminPage() {
             y <strong>full</strong> (ancho completo).
           </p>
         </div>
-        <a href="/" className={styles.link}>
+        <Link href="/" className={styles.link}>
           Ver sitio
-        </a>
+        </Link>
       </header>
 
       {status ? <p className={styles.banner}>{status}</p> : null}
