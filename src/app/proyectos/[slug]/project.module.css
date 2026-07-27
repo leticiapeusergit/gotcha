@@ -4,10 +4,6 @@
   padding: 0 var(--gutter);
 }
 
-.heroMedia {
-  aspect-ratio: 1404 / 515;
-}
-
 .copy {
   max-width: 1083px;
   margin: 0 auto;

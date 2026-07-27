@@ -47,6 +47,8 @@
 }
 
 .right {
+  width: auto;
+  justify-self: start;
   padding-top: 8px;
 }
 

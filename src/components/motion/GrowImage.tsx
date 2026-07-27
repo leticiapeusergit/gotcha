@@ -14,6 +14,8 @@ type GrowImageProps = {
   growTo?: number;
   caption?: string;
   as?: "div" | "figure";
+  /** cover fills a fixed frame; natural uses the image’s intrinsic height */
+  fit?: "cover" | "natural";
 };
 
 /**
@@ -26,6 +28,7 @@ export function GrowImage({
   growTo = 1.18,
   caption,
   as = "div",
+  fit = "cover",
 }: GrowImageProps) {
   const wrapRef = useRef<HTMLDivElement | HTMLElement | null>(null);
   const imgRef = useRef<HTMLImageElement>(null);
@@ -61,7 +64,13 @@ export function GrowImage({
     return () => ctx.revert();
   }, [growTo]);
 
-  const classNames = [styles.wrap, className].filter(Boolean).join(" ");
+  const classNames = [
+    styles.wrap,
+    fit === "natural" ? styles.wrapNatural : "",
+    className,
+  ]
+    .filter(Boolean)
+    .join(" ");
 
   const image = (
     // eslint-disable-next-line @next/next/no-img-element

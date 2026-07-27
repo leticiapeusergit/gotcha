@@ -2,8 +2,8 @@
   display: flex;
   flex-direction: column;
   gap: 24px;
-  width: 100%;
-  max-width: 775px;
+  width: 775px;
+  max-width: 100%;
 }
 
 .field {

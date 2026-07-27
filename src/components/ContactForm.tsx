@@ -62,10 +62,47 @@ export function ContactForm() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),
       });
-      const json = (await res.json()) as { ok: boolean; error?: string };
-      if (!res.ok || !json.ok) {
+      const json = (await res.json()) as {
+        ok: boolean;
+        error?: string;
+        deliver?: {
+          endpoint: string;
+          payload: Record<string, string>;
+        };
+      };
+      if (!res.ok || !json.ok || !json.deliver) {
         throw new Error(json.error || "No se pudo enviar el mensaje.");
       }
+
+      const deliverRes = await fetch(json.deliver.endpoint, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify(json.deliver.payload),
+      });
+      const deliverJson = (await deliverRes.json().catch(() => null)) as {
+        success?: string | boolean;
+        message?: string;
+      } | null;
+
+      const success =
+        deliverJson?.success === true ||
+        deliverJson?.success === "true";
+
+      if (!deliverRes.ok || !success) {
+        const raw = deliverJson?.message || "";
+        if (/activation/i.test(raw)) {
+          throw new Error(
+            "Hay que activar el formulario: revisá el mail de FormSubmit en la casilla de Gotcha y hacé clic en Activate."
+          );
+        }
+        throw new Error(
+          deliverJson?.message || "No se pudo enviar el mensaje. Probá de nuevo."
+        );
+      }
+
       setStatus("success");
       setMessage("");
       setName("");

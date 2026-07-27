@@ -14,6 +14,10 @@ type ContactBody = {
   message?: string;
 };
 
+/**
+ * Validates + rate-limits contact submissions.
+ * Email delivery is done client-side via FormSubmit (server-side calls are blocked).
+ */
 export async function POST(request: NextRequest) {
   try {
     const ip = clientIp(request);
@@ -68,19 +72,17 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const entry = {
-      to: CONTACT_TO,
-      name,
-      email,
-      phone,
-      company,
-      message,
-      createdAt: new Date().toISOString(),
-    };
-
-    // Local backup only in development — Vercel FS is ephemeral.
     if (IS_DEV) {
       try {
+        const entry = {
+          to: CONTACT_TO,
+          name,
+          email,
+          phone,
+          company,
+          message,
+          createdAt: new Date().toISOString(),
+        };
         const messagesPath = path.join(process.cwd(), "src/data/messages.json");
         let messages: unknown[] = [];
         try {
@@ -96,15 +98,11 @@ export async function POST(request: NextRequest) {
       }
     }
 
-    const formsubmitRes = await fetch(
-      `https://formsubmit.co/ajax/${CONTACT_TO}`,
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify({
+    return NextResponse.json({
+      ok: true,
+      deliver: {
+        endpoint: `https://formsubmit.co/ajax/${CONTACT_TO}`,
+        payload: {
           name,
           email,
           phone,
@@ -113,29 +111,10 @@ export async function POST(request: NextRequest) {
           _subject: `Gotcha Studio — contacto de ${name}`,
           _template: "table",
           _replyto: email,
-        }),
-      }
-    );
-
-    if (!formsubmitRes.ok) {
-      const text = await formsubmitRes.text();
-      console.error("FormSubmit error:", text);
-
-      if (IS_DEV) {
-        return NextResponse.json({
-          ok: true,
-          warning:
-            "Mensaje guardado localmente. Si es el primer envío, FormSubmit pedirá confirmar el mail destino.",
-        });
-      }
-
-      return NextResponse.json(
-        { ok: false, error: "No se pudo enviar el mensaje. Probá de nuevo." },
-        { status: 502 }
-      );
-    }
-
-    return NextResponse.json({ ok: true });
+          _captcha: "false",
+        },
+      },
+    });
   } catch (error) {
     console.error(error);
     return NextResponse.json(

@@ -36,13 +36,13 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## Contact email
 
-Messages are sent to **godoy.cristian.alejandro@gmail.com** via FormSubmit.
+Messages are sent to **godoy.cristian.alejandro@gmail.com** via FormSubmit
+(from the browser after server-side validation + rate limiting).
 
-The first FormSubmit delivery may require confirming the inbox once.
+**First-time setup:** FormSubmit emails an “Activate Form” link to that inbox.
+Until it’s clicked, submissions will fail with an activation message.
 
-In development only, a local backup is written to `src/data/messages.json`
-(useful for debugging). Production does not rely on the filesystem — delivery
-is FormSubmit only. The endpoint is rate-limited per IP and per email.
+In development only, a local backup is also written to `src/data/messages.json`.
 
 ## Design system
 
