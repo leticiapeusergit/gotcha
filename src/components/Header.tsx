@@ -1,5 +1,9 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { LiftButton } from "@/components/LiftButton";
+import { scrollToId } from "@/lib/scroll";
 import styles from "./Header.module.css";
 
 type HeaderProps = {
@@ -7,13 +11,26 @@ type HeaderProps = {
 };
 
 export function Header({ active }: HeaderProps) {
+  const pathname = usePathname();
+
+  function goToProyectos(
+    event: React.MouseEvent<HTMLAnchorElement | HTMLButtonElement>
+  ) {
+    if (pathname === "/") {
+      event.preventDefault();
+      scrollToId("proyectos", false);
+      window.history.replaceState(null, "", "/#proyectos");
+    }
+  }
+
   return (
     <header className={styles.header}>
       <div className={styles.inner}>
         <nav className={styles.left} aria-label="Principal">
           <LiftButton
-            href="/"
+            href="/#proyectos"
             className={active === "proyectos" ? styles.linkActive : styles.link}
+            onClick={goToProyectos}
           >
             Proyectos
           </LiftButton>
@@ -25,7 +42,12 @@ export function Header({ active }: HeaderProps) {
           </LiftButton>
         </nav>
 
-        <Link href="/" className={styles.logo} aria-label="Gotcha Studio">
+        <Link
+          href="/#proyectos"
+          className={styles.logo}
+          aria-label="Gotcha Studio — Proyectos"
+          onClick={goToProyectos}
+        >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/assets/logo-nav.svg" alt="GOTCHA" width={170} height={24} />
         </Link>

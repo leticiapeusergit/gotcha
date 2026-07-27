@@ -31,7 +31,7 @@ type LiftButtonProps = {
   as?: "link" | "button" | "span";
   type?: "button" | "submit";
   disabled?: boolean;
-  onClick?: () => void;
+  onClick?: (event: React.MouseEvent<HTMLAnchorElement | HTMLButtonElement>) => void;
 };
 
 export function LiftButton({
@@ -49,7 +49,12 @@ export function LiftButton({
 
   if (as === "button") {
     return (
-      <button type={type} className={classes} disabled={disabled} onClick={onClick}>
+      <button
+        type={type}
+        className={classes}
+        disabled={disabled}
+        onClick={onClick as React.MouseEventHandler<HTMLButtonElement>}
+      >
         {content}
       </button>
     );
@@ -66,6 +71,7 @@ export function LiftButton({
         className={classes}
         target={external || href.startsWith("http") ? "_blank" : undefined}
         rel={external || href.startsWith("http") ? "noreferrer" : undefined}
+        onClick={onClick as React.MouseEventHandler<HTMLAnchorElement>}
       >
         {content}
       </a>
@@ -73,7 +79,11 @@ export function LiftButton({
   }
 
   return (
-    <Link href={href} className={classes}>
+    <Link
+      href={href}
+      className={classes}
+      onClick={onClick as React.MouseEventHandler<HTMLAnchorElement>}
+    >
       {content}
     </Link>
   );

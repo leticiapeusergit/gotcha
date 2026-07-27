@@ -12,8 +12,8 @@
   margin: 0 0 40px;
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: var(--text-4xl);
-  line-height: 38px;
+  font-size: 36px;
+  line-height: 32px;
   letter-spacing: var(--tracking-tight);
   color: var(--color-ink-muted);
 }
@@ -25,7 +25,7 @@
 .lead {
   margin: 0 0 16px;
   font-weight: 700;
-  font-size: var(--text-sm);
+  font-size: 16px;
   line-height: 22px;
   letter-spacing: var(--tracking-body);
   color: var(--color-black);
@@ -34,10 +34,16 @@
 .copy p:last-child {
   margin: 0;
   font-weight: 300;
-  font-size: var(--text-sm);
+  font-size: 16px;
   line-height: 22px;
   letter-spacing: var(--tracking-body);
   color: var(--color-black);
+}
+
+.escribinos {
+  display: inline-block;
+  padding-top: 12px;
+  font-weight: 700;
 }
 
 .right {

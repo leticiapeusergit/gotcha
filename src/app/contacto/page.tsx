@@ -29,11 +29,11 @@ export default function ContactoPage() {
                 Tenemos el equipo.
               </p>
               <p>
-                Trabajamos con marcas directamente y con agencias que necesitan
+                Trabajamos tanto con marcas como con agencias que necesitan
                 sumar experiencia sin sumar estructura. El mismo nivel de
                 compromiso, el mismo resultado.
                 <br />
-                Escribinos.
+                <strong className={styles.escribinos}>Escribinos.</strong>
               </p>
             </div>
           </div>

@@ -21,9 +21,9 @@ export async function POST(request: NextRequest) {
     const company = String(body.company || "").trim();
     const message = String(body.message || "").trim();
 
-    if (!name || !email || !phone || !company || !message) {
+    if (!name || !email) {
       return NextResponse.json(
-        { ok: false, error: "Completá todos los campos." },
+        { ok: false, error: "Nombre y mail son obligatorios." },
         { status: 400 }
       );
     }
